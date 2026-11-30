@@ -47,44 +47,17 @@ This section presents complete class diagrams for all four Foundation 4 programs
 
 **Principle:** Abstraction separates interface from implementation, hiding complexity behind simple methods.
 
-**Class Structure:**
+**UML Class Diagram:**
 
-```
-                    ┌──────────────────┐
-                    │      Video       │
-                    ├──────────────────┤
-                    │ - _title: string │
-                    │ - _author: string│
-                    │ - _length: int   │
-                    │ - _comments:     │
-                    │   List<Comment>  │
-                    ├──────────────────┤
-                    │ + Video(...)     │
-                    │ + GetTitle()     │
-                    │ + GetAuthor()    │
-                    │ + GetLength()    │
-                    │ + AddComment()   │
-                    │ + GetCommentCnt()│
-                    │ + DisplayVideo() │
-                    └────────┬─────────┘
-                             │ contains
-                             │ 0..* 
-                             ▼
-                    ┌──────────────────┐
-                    │     Comment      │
-                    ├──────────────────┤
-                    │ - _commenter:    │
-                    │   string         │
-                    │ - _text: string  │
-                    ├──────────────────┤
-                    │ + Comment(...)   │
-                    │ + GetCommenter() │
-                    │ + GetText()      │
-                    │ + DisplayComment()
-                    └──────────────────┘
-```
+![W11 Program 1 - YouTube Abstraction UML Class Diagram](/Users/icrabtree/workspace/BYUI-Programming-with-classes-main/W11-ClassDiagrams/W11-Program1-YouTube.png)
 
 **PlantUML Source:** `W11-Program1-YouTube.puml`
+
+**Key Design Points:**
+- **Video Class:** Abstracts video properties (title, author, length) and manages a collection of comments through a List<Comment>
+- **Comment Class:** Abstracts individual comment data with commenter name and text
+- **Composition Relationship:** Video contains 0 to many Comments (1 to * relationship)
+- **Abstraction Demonstrated:** Complex comment management is hidden behind simple AddComment() and GetCommentCount() methods
 
 ---
 
@@ -92,54 +65,19 @@ This section presents complete class diagrams for all four Foundation 4 programs
 
 **Principle:** Encapsulation hides implementation details and provides public methods for data access and business logic.
 
-**Class Structure:**
+**UML Class Diagram:**
 
-```
-        ┌────────────────────┐
-        │     Program        │
-        └────────────────────┘
-                 │
-                 │ creates/uses
-                 ▼
-        ┌────────────────────────────┐
-        │       Order                │
-        ├────────────────────────────┤
-        │ - _products:               │
-        │   List<Product>            │
-        │ - _customer: Customer      │
-        ├────────────────────────────┤
-        │ + Order(...)               │
-        │ + AddProduct(...)          │
-        │ + GetTotal(): decimal      │
-        │ + GetPackingLabel()        │
-        │ + GetShippingLabel()       │
-        └────────┬───────────────────┘
-                 │
-        ┌────────┴───────────┐
-        │                    │
-   contains 1..* products    contains 1 customer
-        │                    │
-        ▼                    ▼
-  ┌──────────────┐    ┌────────────────┐
-  │   Product    │    │   Customer     │
-  ├──────────────┤    ├────────────────┤
-  │ - _name      │    │ - _name        │
-  │ - _productId │    │ - _address:    │
-  │ - _priceUnit │    │   Address      │
-  │ - _quantity  │    ├────────────────┤
-  ├──────────────┤    │ + GetName()    │
-  │ + GetName()  │    │ + GetAddress() │
-  │ + GetId()    │    │ + IsInUSA()    │
-  │ + GetPrice() │    └────────┬────────┘
-  │ + GetQty()   │             │
-  │ + GetTotal() │      contains 1
-  └──────────────┘             │
-                               ▼
-                    ┌────────────────────┐
-                    │     Address        │
-                    ├────────────────────┤
-                    │ - _street: string  │
-                    │ - _city: string    │
+![W11 Program 2 - Online Ordering Encapsulation UML Class Diagram](/Users/icrabtree/workspace/BYUI-Programming-with-classes-main/W11-ClassDiagrams/W11-Program2-Ordering.png)
+
+**PlantUML Source:** `W11-Program2-Ordering.puml`
+
+**Key Design Points:**
+- **Order Class:** Manages products collection and customer; calculates total cost with location-based shipping
+- **Product Class:** Encapsulates product details (name, ID, price, quantity) with GetTotalCost() method
+- **Customer Class:** Encapsulates customer info and delegates USA check to Address class
+- **Address Class:** Encapsulates location details with IsInUSA() method for shipping cost calculation
+- **Encapsulation Features:** All member variables private with public accessors; business logic (cost calculation, label generation) in methods
+- **Composition:** Order contains Products, Customer contains Address; relationships properly encapsulated
                     │ - _state: string   │
                     │ - _country: string │
                     ├────────────────────┤
@@ -156,55 +94,20 @@ This section presents complete class diagrams for all four Foundation 4 programs
 
 **Principle:** Inheritance enables code reuse by defining shared attributes and methods in a base class, with derived classes extending and overriding behavior.
 
-**Class Structure:**
+**UML Class Diagram:**
 
-```
-                    ┌──────────────────────┐
-                    │  Event (Base Class)  │
-                    ├──────────────────────┤
-                    │ # _title             │
-                    │ # _description       │
-                    │ # _date              │
-                    │ # _time              │
-                    │ # _address: Address  │
-                    ├──────────────────────┤
-                    │ + GetTitle()         │
-                    │ + GetDescription()   │
-                    │ + GetDate()          │
-                    │ + GetTime()          │
-                    │ + GetAddress()       │
-                    │ + GetStandardDetails│
-                    │ + GetFullDetails()   │
-                    │   <<virtual>>        │
-                    │ + GetShortDescr()    │
-                    │   <<virtual>>        │
-                    └──────────┬───────────┘
-                               │
-                 ┌─────────────┼─────────────┐
-                 │             │             │
-                 ▼             ▼             ▼
-        ┌──────────────┐ ┌──────────────┐ ┌───────────────┐
-        │   Lecture    │ │  Reception   │ │OutdoorGather. │
-        ├──────────────┤ ├──────────────┤ ├───────────────┤
-        │ - _speaker   │ │ - _email     │ │ - _weather    │
-        │ - _capacity  │ │              │ │               │
-        ├──────────────┤ ├──────────────┤ ├───────────────┤
-        │ + GetSpeaker │ │ + GetEmail() │ │ + GetWeather()│
-        │ + GetCapacity│ │              │ │               │
-        │ + GetFull..()│ │ + GetFull..()│ │ + GetFull..() │
-        │   <<override │ │   <<override │ │   <<override │
-        │ + GetShort..│ │ + GetShort..()│ │ + GetShort..()│
-        │   <<override │ │   <<override │ │   <<override │
-        └──────────────┘ └──────────────┘ └───────────────┘
+![W11 Program 3 - Event Planning Inheritance UML Class Diagram](/Users/icrabtree/workspace/BYUI-Programming-with-classes-main/W11-ClassDiagrams/W11-Program3-Events.png)
 
-        All events composed with Address:
-        ┌────────────────────┐
-        │     Address        │
-        ├────────────────────┤
-        │ - _street: string  │
-        │ - _city: string    │
-        │ - _state: string   │
-        │ - _country: string │
+**PlantUML Source:** `W11-Program3-Events.puml`
+
+**Key Design Points:**
+- **Event Base Class:** Defines common properties (title, description, date, time, address) shared by all event types
+- **Virtual Methods:** GetFullDetails() and GetShortDescription() defined as virtual in base class for overriding
+- **Lecture Class:** Extends Event with speaker and capacity; overrides methods to include speaker info
+- **Reception Class:** Extends Event with RSVP email; overrides methods to include RSVP information
+- **OutdoorGathering Class:** Extends Event with weather forecast; overrides methods to include weather
+- **Inheritance Benefit:** Eliminates code duplication for common attributes and GetStandardDetails() method
+- **Composition:** Each event composes with an Address object for location details
         ├────────────────────┤
         │ + GetFullAddress() │
         └────────────────────┘
@@ -218,53 +121,20 @@ This section presents complete class diagrams for all four Foundation 4 programs
 
 **Principle:** Polymorphism allows different types to be treated uniformly through a common interface, with each type providing its own implementation.
 
-**Class Structure:**
+**UML Class Diagram:**
 
-```
-                    ┌─────────────────────┐
-                    │  Activity (Base)    │
-                    ├─────────────────────┤
-                    │ # _date: string     │
-                    │ # _minutes: int     │
-                    ├─────────────────────┤
-                    │ + GetDate()         │
-                    │ + GetMinutes()      │
-                    │ + GetDistance()     │
-                    │   <<virtual>>       │
-                    │ + GetSpeed()        │
-                    │   <<virtual>>       │
-                    │ + GetPace()         │
-                    │   <<virtual>>       │
-                    │ + GetSummary()      │
-                    └──────────┬──────────┘
-                               │
-                 ┌─────────────┼─────────────┐
-                 │             │             │
-                 ▼             ▼             ▼
-        ┌──────────────┐ ┌──────────────┐ ┌──────────────┐
-        │   Running    │ │   Cycling    │ │   Swimming   │
-        ├──────────────┤ ├──────────────┤ ├──────────────┤
-        │ - _distance: │ │ - _speed:    │ │ - _laps:     │
-        │   double     │ │   double     │ │   int        │
-        ├──────────────┤ ├──────────────┤ ├──────────────┤
-        │ + GetDist()  │ │ + GetDist()  │ │ + GetDist()  │
-        │   <<override │ │   <<override │ │   <<override │
-        │ + GetSpeed() │ │ + GetSpeed() │ │ + GetSpeed() │
-        │   <<override │ │   <<override │ │   <<override │
-        │ + GetPace()  │ │ + GetPace()  │ │ + GetPace()  │
-        │   <<override │ │   <<override │ │   <<override │
-        └──────────────┘ └──────────────┘ └──────────────┘
+![W11 Program 4 - Exercise Tracking Polymorphism UML Class Diagram](/Users/icrabtree/workspace/BYUI-Programming-with-classes-main/W11-ClassDiagrams/W11-Program4-Exercise.png)
 
-Polymorphic Usage Pattern:
-        List<Activity> activities = new List<Activity>();
-        activities.Add(new Running(...));
-        activities.Add(new Cycling(...));
-        activities.Add(new Swimming(...));
-        
-        foreach(Activity a in activities) {
-            Console.WriteLine(a.GetSummary());
-            // Each type uses its own implementation
-        }
+**PlantUML Source:** `W11-Program4-Exercise.puml`
+
+**Key Design Points:**
+- **Activity Base Class:** Defines virtual methods (GetDistance(), GetSpeed(), GetPace(), GetSummary()) with common date and minute tracking
+- **Running Class:** Overrides virtual methods to calculate metrics based on stored distance (miles or km)
+- **Cycling Class:** Overrides virtual methods to calculate metrics based on stored speed (mph or kph)
+- **Swimming Class:** Overrides virtual methods to calculate metrics based on lap count (50-meter laps)
+- **Polymorphic Collection:** All activities can be stored in a single List<Activity> regardless of type
+- **Dynamic Dispatch:** Calling GetSummary() on any activity automatically uses the correct derived class implementation
+- **Code Reuse:** Base class defines common interface; derived classes implement type-specific calculations
 ```
 
 **PlantUML Source:** `W11-Program4-Exercise.puml`

@@ -1,0 +1,66 @@
+@startuml W11_Program2_Ordering_Encapsulation
+!theme default
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #333333
+skinparam classArrowColor #333333
+
+class Order {
+    - _products: List<Product>
+    - _customer: Customer
+    --
+    + Order(customer: Customer)
+    + AddProduct(product: Product): void
+    + GetTotal(): decimal
+    + GetPackingLabel(): string
+    + GetShippingLabel(): string
+}
+
+class Product {
+    - _name: string
+    - _productId: string
+    - _pricePerUnit: decimal
+    - _quantity: int
+    --
+    + Product(name: string, productId: string, price: decimal, quantity: int)
+    + GetName(): string
+    + GetProductId(): string
+    + GetPrice(): decimal
+    + GetQuantity(): int
+    + GetTotalCost(): decimal
+}
+
+class Customer {
+    - _name: string
+    - _address: Address
+    --
+    + Customer(name: string, address: Address)
+    + GetName(): string
+    + GetAddress(): Address
+    + IsInUSA(): bool
+}
+
+class Address {
+    - _street: string
+    - _city: string
+    - _state: string
+    - _country: string
+    --
+    + Address(street: string, city: string, state: string, country: string)
+    + GetFullAddress(): string
+    + IsInUSA(): bool
+}
+
+class Program {
+    + {static} Main(args: string[]): void
+}
+
+Order "1" o-- "*" Product
+Order "1" o-- "1" Customer
+Customer "1" o-- "1" Address
+Program ..> Order
+Program ..> Product
+Program ..> Customer
+Program ..> Address
+
+@enduml

@@ -1,0 +1,67 @@
+@startuml W11_Program4_Exercise_Polymorphism
+!theme default
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #333333
+skinparam classArrowColor #333333
+
+class Activity {
+    # _date: string
+    # _minutes: int
+    --
+    + Activity(date: string, minutes: int)
+    + GetDate(): string
+    + GetMinutes(): int
+    + GetDistance(): double <<virtual>>
+    + GetSpeed(): double <<virtual>>
+    + GetPace(): double <<virtual>>
+    + GetSummary(): string
+}
+
+class Running {
+    - _distance: double
+    --
+    + Running(date: string, minutes: int, distance: double)
+    + GetDistance(): double <<override>>
+    + GetSpeed(): double <<override>>
+    + GetPace(): double <<override>>
+}
+
+class Cycling {
+    - _speed: double
+    --
+    + Cycling(date: string, minutes: int, speed: double)
+    + GetDistance(): double <<override>>
+    + GetSpeed(): double <<override>>
+    + GetPace(): double <<override>>
+}
+
+class Swimming {
+    - _laps: int
+    --
+    + Swimming(date: string, minutes: int, laps: int)
+    + GetDistance(): double <<override>>
+    + GetSpeed(): double <<override>>
+    + GetPace(): double <<override>>
+}
+
+class Program {
+    + {static} Main(args: string[]): void
+}
+
+Activity <|-- Running
+Activity <|-- Cycling
+Activity <|-- Swimming
+Program ..> Activity
+Program ..> Running
+Program ..> Cycling
+Program ..> Swimming
+
+note right of Program
+    Main creates activities,
+    adds to List<Activity>,
+    calls GetSummary()
+    polymorphically for all
+end note
+
+@enduml

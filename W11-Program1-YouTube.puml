@@ -1,0 +1,41 @@
+@startuml W11_Program1_YouTube_Abstraction
+!theme default
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #333333
+skinparam classArrowColor #333333
+
+class Video {
+    - _title: string
+    - _author: string
+    - _length: int
+    - _comments: List<Comment>
+    --
+    + Video(title: string, author: string, length: int)
+    + GetTitle(): string
+    + GetAuthor(): string
+    + GetLength(): int
+    + AddComment(comment: Comment): void
+    + GetCommentCount(): int
+    + DisplayVideo(): void
+}
+
+class Comment {
+    - _commenter: string
+    - _text: string
+    --
+    + Comment(commenter: string, text: string)
+    + GetCommenter(): string
+    + GetText(): string
+    + DisplayComment(): void
+}
+
+class Program {
+    + {static} Main(args: string[]): void
+}
+
+Video "1" *-- "*" Comment
+Program ..> Video
+Program ..> Comment
+
+@enduml

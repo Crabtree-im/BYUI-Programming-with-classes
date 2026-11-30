@@ -1,0 +1,63 @@
+@startuml Develop04_Mindfulness_Inheritance
+!theme default
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #333333
+skinparam classArrowColor #333333
+
+abstract class Activity {
+    # _name: string
+    # _description: string
+    # _duration: int
+    --
+    + Activity()
+    + GetName(): string
+    + GetDescription(): string
+    + GetDuration(): int
+    + SetDuration(duration: int): void
+    + DisplayStartingMessage(): void
+    + DisplayEndingMessage(): void
+    + ShowSpinner(seconds: int): void
+    + ShowCountDown(seconds: int): void
+    + {abstract} Run(): void
+}
+
+class BreathingActivity {
+    --
+    + BreathingActivity()
+    + Run(): void
+}
+
+class ReflectingActivity {
+    - _prompts: List<string>
+    --
+    + ReflectingActivity()
+    + Run(): void
+    - GetRandomPrompt(): string
+    - GetRandomQuestion(): string
+    - DisplayPrompt(): void
+    - GetReflectionResponse(): void
+}
+
+class ListingActivity {
+    - _prompts: List<string>
+    --
+    + ListingActivity()
+    + Run(): void
+    - GetRandomPrompt(): string
+    - GetListFromUser(): int
+    - DisplayPrompt(): void
+}
+
+class Program {
+    + {static} Main(args: string[]): void
+    - {static} DisplayMenu(): int
+    - {static} RunActivity(choice: int): void
+}
+
+Activity <|-- BreathingActivity
+Activity <|-- ReflectingActivity
+Activity <|-- ListingActivity
+Program ..> Activity: creates and runs
+
+@enduml

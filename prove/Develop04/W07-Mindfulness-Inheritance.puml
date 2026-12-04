@@ -1,0 +1,66 @@
+@startuml Mindfulness_Inheritance_Design
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam ClassBorderColor #000000
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ArrowColor #000000
+
+class Program {
+  {static} -Main(args: string[]): void
+  {static} -DisplayMenu(): void
+}
+
+class Activity {
+  #_name: string
+  #_description: string
+  #_duration: int
+  
+  +Activity()
+  +GetName(): string
+  +GetDescription(): string
+  +GetDuration(): int
+  +DisplayStartingMessage(): void
+  +DisplayEndingMessage(): void
+  +PauseWithSpinner(seconds: int): void
+  +PauseWithCountdown(seconds: int): void
+  +Run(): void
+}
+
+class BreathingActivity {
+  -_breatheInSeconds: int
+  -_breatheOutSeconds: int
+  -_breatheInMessage: string
+  -_breatheOutMessage: string
+  
+  +BreathingActivity()
+  +Run(): void
+}
+
+class ReflectingActivity {
+  -_prompts: List<string>
+  -_questions: List<string>
+  
+  +ReflectingActivity()
+  +GetRandomPrompt(): string
+  +GetRandomQuestion(): string
+  +DisplayPrompt(): void
+  +DisplayQuestions(): void
+  +Run(): void
+}
+
+class ListingActivity {
+  -_prompts: List<string>
+  -_itemCount: int
+  
+  +ListingActivity()
+  +GetRandomPrompt(): string
+  +GetListFromUser(): List<string>
+  +Run(): void
+}
+
+Program --> Activity : uses
+Activity <|-- BreathingActivity : inherits
+Activity <|-- ReflectingActivity : inherits
+Activity <|-- ListingActivity : inherits
+
+@enduml

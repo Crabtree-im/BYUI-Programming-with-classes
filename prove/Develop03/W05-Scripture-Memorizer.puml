@@ -1,0 +1,49 @@
+@startuml Scripture_Memorizer_Design
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam ClassBorderColor #000000
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ArrowColor #000000
+
+class Program {
+  {static} -Main(args: string[]): void
+  {static} -DisplayMenu(): void
+}
+
+class Scripture {
+  -_reference: Reference
+  -_words: List<Word>
+  
+  +Scripture(reference: Reference, text: string)
+  +HideWords(numToHide: int): void
+  +GetRenderedText(): string
+  +IsCompletelyHidden(): bool
+}
+
+class Reference {
+  -_book: string
+  -_chapter: int
+  -_verse: int
+  -_endVerse: int
+  
+  +Reference(book: string, chapter: int, verse: int)
+  +Reference(book: string, chapter: int, verse: int, endVerse: int)
+  +GetRenderedText(): string
+}
+
+class Word {
+  -_text: string
+  -_isHidden: bool
+  
+  +Word(text: string)
+  +Hide(): void
+  +Show(): void
+  +IsHidden(): bool
+  +GetRenderedText(): string
+}
+
+Program --> Scripture : uses
+Scripture --> Reference : contains
+Scripture --> Word : contains many
+
+@enduml

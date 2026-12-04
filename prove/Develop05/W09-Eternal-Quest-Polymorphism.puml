@@ -1,0 +1,72 @@
+@startuml Eternal_Quest_Polymorphism
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam ClassBorderColor #000000
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ArrowColor #000000
+
+class Program {
+  {static} -Main(args: string[]): void
+  {static} -DisplayMenu(): void
+}
+
+class GoalManager {
+  -_goals: List<Goal>
+  
+  +GoalManager()
+  +AddGoal(goal: Goal): void
+  +DisplayGoals(): void
+  +RecordEvent(goalIndex: int): int
+  +GetStringRepresentation(): string
+  +SaveToFile(filename: string): void
+  +LoadFromFile(filename: string): void
+}
+
+class Goal {
+  #_name: string
+  #_description: string
+  #_points: int
+  #_isComplete: bool
+  
+  +Goal(name: string, description: string, points: int)
+  +RecordEvent(): int (virtual)
+  +IsComplete(): bool (virtual)
+  +GetDisplayString(): string (virtual)
+  +GetStringRepresentation(): string
+  +GetName(): string
+  +GetPoints(): int
+}
+
+class SimpleGoal {
+  +SimpleGoal(name: string, description: string, points: int)
+  +RecordEvent(): int (override)
+  +IsComplete(): bool (override)
+  +GetDisplayString(): string (override)
+}
+
+class EternalGoal {
+  +EternalGoal(name: string, description: string, points: int)
+  +RecordEvent(): int (override)
+  +IsComplete(): bool (override)
+  +GetDisplayString(): string (override)
+}
+
+class ChecklistGoal {
+  -_completedCount: int
+  -_targetCount: int
+  -_bonus: int
+  
+  +ChecklistGoal(name: string, description: string, points: int, target: int, bonus: int)
+  +RecordEvent(): int (override)
+  +IsComplete(): bool (override)
+  +GetDisplayString(): string (override)
+  +GetStringRepresentation(): string
+}
+
+Program --> GoalManager : uses
+GoalManager --> Goal : manages many
+Goal <|-- SimpleGoal : inherits
+Goal <|-- EternalGoal : inherits
+Goal <|-- ChecklistGoal : inherits
+
+@enduml

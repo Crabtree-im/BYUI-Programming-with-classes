@@ -49,7 +49,7 @@ This section presents complete class diagrams for all four Foundation 4 programs
 
 **UML Class Diagram:**
 
-![W11 Program 1 - YouTube Abstraction UML Class Diagram](/Users/icrabtree/workspace/BYUI-Programming-with-classes-main/W11-ClassDiagrams/W11-Program1-YouTube.png)
+![W11 Program 1 - YouTube Abstraction UML Class Diagram](Program1-YouTube.png)
 
 **PlantUML Source:** `W11-Program1-YouTube.puml`
 
@@ -67,7 +67,7 @@ This section presents complete class diagrams for all four Foundation 4 programs
 
 **UML Class Diagram:**
 
-![W11 Program 2 - Online Ordering Encapsulation UML Class Diagram](/Users/icrabtree/workspace/BYUI-Programming-with-classes-main/W11-ClassDiagrams/W11-Program2-Ordering.png)
+![W11 Program 2 - Online Ordering Encapsulation UML Class Diagram](Program2-Ordering.png)
 
 **PlantUML Source:** `W11-Program2-Ordering.puml`
 
@@ -96,7 +96,7 @@ This section presents complete class diagrams for all four Foundation 4 programs
 
 **UML Class Diagram:**
 
-![W11 Program 3 - Event Planning Inheritance UML Class Diagram](/Users/icrabtree/workspace/BYUI-Programming-with-classes-main/W11-ClassDiagrams/W11-Program3-Events.png)
+![W11 Program 3 - Event Planning Inheritance UML Class Diagram](Program3-Events.png)
 
 **PlantUML Source:** `W11-Program3-Events.puml`
 
@@ -123,7 +123,7 @@ This section presents complete class diagrams for all four Foundation 4 programs
 
 **UML Class Diagram:**
 
-![W11 Program 4 - Exercise Tracking Polymorphism UML Class Diagram](/Users/icrabtree/workspace/BYUI-Programming-with-classes-main/W11-ClassDiagrams/W11-Program4-Exercise.png)
+![W11 Program 4 - Exercise Tracking Polymorphism UML Class Diagram](Program4-Exercise.png)
 
 **PlantUML Source:** `W11-Program4-Exercise.puml`
 

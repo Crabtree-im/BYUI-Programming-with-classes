@@ -1,0 +1,79 @@
+@startuml W11_Program3_Events_Inheritance
+!theme default
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #333333
+skinparam classArrowColor #333333
+
+class Event {
+    # _title: string
+    # _description: string
+    # _date: string
+    # _time: string
+    # _address: Address
+    --
+    + Event(title: string, description: string, date: string, time: string, address: Address)
+    + GetTitle(): string
+    + GetDescription(): string
+    + GetDate(): string
+    + GetTime(): string
+    + GetAddress(): Address
+    + GetStandardDetails(): string
+    + GetFullDetails(): string <<virtual>>
+    + GetShortDescription(): string <<virtual>>
+}
+
+class Lecture {
+    - _speaker: string
+    - _capacity: int
+    --
+    + Lecture(title: string, description: string, date: string, time: string, address: Address, speaker: string, capacity: int)
+    + GetSpeaker(): string
+    + GetCapacity(): int
+    + GetFullDetails(): string <<override>>
+    + GetShortDescription(): string <<override>>
+}
+
+class Reception {
+    - _email: string
+    --
+    + Reception(title: string, description: string, date: string, time: string, address: Address, email: string)
+    + GetEmail(): string
+    + GetFullDetails(): string <<override>>
+    + GetShortDescription(): string <<override>>
+}
+
+class OutdoorGathering {
+    - _weather: string
+    --
+    + OutdoorGathering(title: string, description: string, date: string, time: string, address: Address, weather: string)
+    + GetWeather(): string
+    + GetFullDetails(): string <<override>>
+    + GetShortDescription(): string <<override>>
+}
+
+class Address {
+    - _street: string
+    - _city: string
+    - _state: string
+    - _country: string
+    --
+    + Address(street: string, city: string, state: string, country: string)
+    + GetFullAddress(): string
+}
+
+class Program {
+    + {static} Main(args: string[]): void
+}
+
+Event <|-- Lecture
+Event <|-- Reception
+Event <|-- OutdoorGathering
+Event "1" o-- "1" Address
+Program ..> Event
+Program ..> Lecture
+Program ..> Reception
+Program ..> OutdoorGathering
+Program ..> Address
+
+@enduml
